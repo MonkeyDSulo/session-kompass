@@ -1,0 +1,32 @@
+{
+  "name": "session-kompass",
+  "version": "1.0.0",
+  "description": "Leiste über dem Eingabefeld: Kontext in Tokens mit Ampel, Cache, Limits, Sitzung, Korrekturen und eine Empfehlung, wann ein neuer Chat besser ist. Mit Knopf für einen Übergabe-Prompt.",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "gelb_ab": {
+      "type": "number",
+      "title": "Kontext gelb ab (Tokens)",
+      "description": "Ab hier rät die Leiste, das Thema abzuschließen. Passt die Zahl nicht ins Kontextfenster, gelten 60 % des Fensters.",
+      "default": 250000
+    },
+    "rot_ab": {
+      "type": "number",
+      "title": "Kontext rot ab (Tokens)",
+      "description": "Ab hier rät die Leiste zu Übergabe und neuem Chat. Passt die Zahl nicht ins Kontextfenster, gelten 80 % des Fensters.",
+      "default": 340000
+    },
+    "limit_knapp_prozent": {
+      "type": "number",
+      "title": "Limit knapp unter (% frei)",
+      "description": "Ab wann ein Nutzungslimit rot angezeigt wird.",
+      "default": 15
+    },
+    "uebergabe_knopf": {
+      "type": "boolean",
+      "title": "Knopf \"Übergabe und neu\" zeigen",
+      "description": "Der Knopf lässt Claude einen Übergabe-Prompt schreiben und legt ihn in die Zwischenablage.",
+      "default": true
+    }
+  }
+}
